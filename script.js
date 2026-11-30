@@ -1,10 +1,36 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Sliding underline: follows hover/focus, rests under the current page
+    const navList = document.querySelector('#desktopNav ul');
+    if (navList) {
+        const bar = document.createElement('span');
+        bar.className = 'nav-indicator';
+        bar.setAttribute('aria-hidden', 'true');
+        navList.appendChild(bar);
+        const current = navList.querySelector('[aria-current="page"]');
+        const moveTo = (link) => {
+            if (!link) { bar.style.opacity = '0'; return; }
+            const pad = parseFloat(getComputedStyle(link).paddingLeft);
+            bar.style.opacity = '1';
+            bar.style.width = `${link.offsetWidth - pad * 2}px`;
+            bar.style.transform = `translateX(${link.offsetLeft + pad}px)`;
+        };
+        moveTo(current);
+        requestAnimationFrame(() => bar.classList.add('ready')); // no slide-in on first paint
+        navList.querySelectorAll('.nav-link').forEach((link) => {
+            link.addEventListener('mouseenter', () => moveTo(link));
+            link.addEventListener('focus', () => moveTo(link));
+            link.addEventListener('click', () => moveTo(link));
+        });
+        navList.addEventListener('mouseleave', () => moveTo(current));
+        window.addEventListener('resize', () => moveTo(current));
+        if (document.fonts) document.fonts.ready.then(() => moveTo(current));
+    }
+
     const mobileMenuButton = document.getElementById('mobileMenuButton');
     const mobileSideMenu = document.getElementById('mobileSideMenu');
     const mainHeader = document.getElementById('mainHeader');
     const headerTitleSpan = mainHeader ? mainHeader.querySelector('#headerTitleSpan') : null;
     const allNavLinks = document.querySelectorAll('.nav-link');
-    const sections = document.querySelectorAll('section[id]');
     const backToTopButton = document.createElement('button');
     const overlay = document.createElement('div');
 
@@ -105,31 +131,8 @@ document.addEventListener('DOMContentLoaded', () => {
         currentYearElement.textContent = new Date().getFullYear();
     }
 
-    function highlightNavLinkOnScroll() {
-        let currentSectionId = '';
-        const offset = mainHeader ? mainHeader.offsetHeight : 0;
-
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            if (window.scrollY >= sectionTop - offset - window.innerHeight / 3) {
-                currentSectionId = section.getAttribute('id');
-            }
-        });
-
-        allNavLinks.forEach(link => {
-            link.classList.remove('active');
-            const linkHref = link.getAttribute('href');
-            const targetId = linkHref.startsWith('#') ? linkHref.slice(1) : null;
-
-            if (targetId && targetId === currentSectionId) {
-                link.classList.add('active');
-            } else if (linkHref === 'index.html' && currentSectionId === '') {
-                link.classList.add('active');
-            }
-        });
-    }
-
     backToTopButton.id = 'backToTopBtn';
+    backToTopButton.setAttribute('aria-label', 'Back to top');
     backToTopButton.innerHTML = `
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-up">
             <line x1="12" y1="19" x2="12" y2="5"></line>
@@ -171,13 +174,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.addEventListener('scroll', () => {
         handleHeaderScroll();
-        highlightNavLinkOnScroll();
         toggleBackToTopButton();
         animateCards();
     });
 
     handleHeaderScroll();
-    highlightNavLinkOnScroll();
     toggleBackToTopButton();
     animateCards();
 });

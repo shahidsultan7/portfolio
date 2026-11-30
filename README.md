@@ -20,12 +20,22 @@ This portfolio showcases Dr. Shahid Sultan's academic and professional profile. 
 
 * **HTML5**
 * **CSS3**
-* **Tailwind CSS**
+* **Tailwind CSS** (prebuilt, see below)
 * **JavaScript**
 
 ## How to Use
 
-To view the website, open the `index.html` file in a web browser. From there, you can navigate to all other pages of the portfolio.
+Live site: https://shahidsultan7.github.io/portfolio/
+
+Links use clean URLs (`/about`, `/publications`), which GitHub Pages resolves to the matching `.html` file. To preview locally, use a server that does the same, e.g. `npx serve .` (opening `index.html` directly from disk will not follow the links).
+
+Styles: Tailwind is prebuilt into `tailwind.css` (no CDN, so no unstyled flash between pages). After adding new Tailwind classes to a page, rebuild it:
+
+```
+npx tailwindcss@3.4.17 -i tailwind.input.css -o tailwind.css --minify
+```
+
+SEO files: `sitemap.xml` (submit it in Google Search Console), `llms.txt` (summary for AI search), `404.html`.
 
 ## About Dr. Shahid Sultan
 

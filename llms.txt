@@ -1,0 +1,28 @@
+# Dr. Shahid Sultan
+
+> Dr. Shahid Sultan (Shahid Sultan Hajam) is an Assistant Professor in the Department of Information Technology at the Central University of Kashmir, India (since December 2023). He holds a Ph.D. in Engineering from NIT Srinagar (2024). His research covers the Internet of Things, fog computing, resource optimization, machine learning and smart cities.
+
+## Key facts
+
+- Current role: Assistant Professor, Department of IT, Central University of Kashmir (Dec 2023 to present)
+- Previous: Senior Research Fellow (2020 to 2023) and Junior Research Fellow (2018 to 2020), NIT Srinagar
+- Education: Ph.D. Engineering, NIT Srinagar (2024); M.Tech Information Technology, Central University of Kashmir (2018); B.Tech Computer Science & Engineering, NIT Srinagar (2016)
+- Qualified: UGC-NET, JK-SET
+- Email: shahid.sultan@cukashmir.ac.in
+
+## Pages
+
+- [Home](https://shahidsultan7.github.io/portfolio/): overview, facts and FAQ
+- [About](https://shahidsultan7.github.io/portfolio/about): education, experience, research interests, activities
+- [Publications](https://shahidsultan7.github.io/portfolio/publications): journal and conference papers
+- [Patents](https://shahidsultan7.github.io/portfolio/patents-projects): patents
+- [Courses & Certifications](https://shahidsultan7.github.io/portfolio/courses): teaching and certifications
+- [Contact](https://shahidsultan7.github.io/portfolio/contact): email, phone, contact form
+- [CV (PDF)](https://shahidsultan7.github.io/portfolio/RESUME.pdf)
+
+## Profiles
+
+- [Google Scholar](https://scholar.google.com/citations?user=ms6wDJ8AAAAJ)
+- [ORCID](https://orcid.org/0000-0001-8282-5361)
+- [ResearchGate](https://www.researchgate.net/profile/Shahid-Sultan-2)
+- [LinkedIn](https://www.linkedin.com/in/shahid-sultan-770b15101)

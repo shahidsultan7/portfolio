@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>try{sessionStorage.seen?document.documentElement.classList.add("seen"):sessionStorage.seen=1}catch(e){}</script>
+    <!-- Served at any missing path, so resolve assets from the site root -->
+    <base href="/portfolio/">
+    <title>Page not found | Dr. Shahid Sultan</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="images/logo.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tailwind.css">
+</head>
+
+<body>
+    <main class="page-banner min-h-screen bg-cover bg-center flex items-center justify-center px-4 py-16"
+        style="background-image: url('images/background.jpg')">
+        <div class="glass-panel p-8 md:p-12 max-w-2xl w-full text-center animate-fade-in-up">
+            <p class="eyebrow">Error 404</p>
+            <h1 class="text-4xl md:text-5xl text-white mb-4">Page not found</h1>
+            <p class="text-lg text-white/90 mb-8">The page you are looking for has moved or never existed.</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="./" class="btn-primary">Go Home</a>
+                <a href="publications" class="btn-outline">Publications</a>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>
